@@ -7,6 +7,7 @@ permalink: /
 ---
 
 # Cerebrate File Documentation
+
 {: .fs-9 }
 
 Break large files into manageable pieces, preserve context, and process them with Cerebras AI.
@@ -14,7 +15,7 @@ Break large files into manageable pieces, preserve context, and process them wit
 
 [Get started](#getting-started){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 } [View on GitHub](https://github.com/twardoch/cerebrate-file){: .btn .fs-5 .mb-4 .mb-md-0 }
 
----
+______________________________________________________________________
 
 ## Overview
 
@@ -48,16 +49,19 @@ uv pip install cerebrate-file
 ### Quick Start
 
 1. Set your Cerebras API key:
+
    ```bash
    export CEREBRAS_API_KEY="csk-..."
    ```
 
-2. Process a single file:
+1. Process a single file:
+
    ```bash
    cerebrate-file document.md --output processed.md
    ```
 
-3. Process all markdown files in a directory tree:
+1. Process all markdown files in a directory tree:
+
    ```bash
    cerebrate-file . --output ./output --recurse "**/*.md"
    ```

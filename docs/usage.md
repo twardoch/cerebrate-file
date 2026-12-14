@@ -5,18 +5,20 @@ nav_order: 3
 ---
 
 # Usage Guide
+
 {: .no_toc }
 
 How to use Cerebrate File effectively
 {: .fs-6 .fw-300 }
 
 ## Table of contents
+
 {: .no_toc .text-delta }
 
 1. TOC
-{:toc}
+   {:toc}
 
----
+______________________________________________________________________
 
 ## Basic Usage
 
@@ -179,6 +181,7 @@ cerebrate-file blog_post.md --explain
 ```
 
 Extracts:
+
 - Title
 - Author
 - Document ID
@@ -234,6 +237,7 @@ cerebrate-file large.md --verbose
 ```
 
 Displays:
+
 - Chunk boundaries
 - Token usage
 - API requests/responses
@@ -249,6 +253,7 @@ cerebrate-file huge.md --dry_run --verbose
 ```
 
 Useful for:
+
 - Checking chunk sizes
 - Validating token limits
 - Testing file patterns
@@ -257,6 +262,7 @@ Useful for:
 ### Progress Display
 
 The terminal shows:
+
 - Current file
 - Progress percentage
 - Output path
@@ -266,7 +272,7 @@ The terminal shows:
 
 ### 1. Chunk Sizes
 
-- **Small files (<10K tokens)**: Default 32K chunks work fine
+- **Small files (\<10K tokens)**: Default 32K chunks work fine
 - **Large files (>100K tokens)**: Try 48K–64K chunks
 - **Code files**: 24K chunks help keep functions intact
 
@@ -362,6 +368,7 @@ done
 ### Rate Limits
 
 Cerebrate File handles them automatically:
+
 - Exponential backoff
 - Retries with delays
 - Clear status updates

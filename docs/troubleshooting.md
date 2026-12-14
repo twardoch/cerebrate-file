@@ -5,9 +5,9 @@ Solutions to common issues and error messages.
 ## Table of contents
 
 1. TOC
-{:toc}
+   {:toc}
 
----
+______________________________________________________________________
 
 ## Common Issues
 
@@ -16,6 +16,7 @@ Solutions to common issues and error messages.
 #### Error: CEREBRAS_API_KEY not found
 
 **Symptom:**
+
 ```
 Error: CEREBRAS_API_KEY environment variable not found
 ```
@@ -23,16 +24,19 @@ Error: CEREBRAS_API_KEY environment variable not found
 **Solutions:**
 
 1. Set the environment variable:
+
    ```bash
    export CEREBRAS_API_KEY="csk-your-key-here"
    ```
 
-2. Create a `.env` file:
+1. Create a `.env` file:
+
    ```bash
    echo 'CEREBRAS_API_KEY=csk-your-key-here' > .env
    ```
 
-3. Pass directly (not recommended):
+1. Pass directly (not recommended):
+
    ```python
    process_document(input_data="file.md", api_key="csk-...")
    ```
@@ -40,11 +44,13 @@ Error: CEREBRAS_API_KEY environment variable not found
 #### Error: Invalid API Key Format
 
 **Symptom:**
+
 ```
 Warning: API key appears to be a placeholder
 ```
 
 **Solution:**
+
 - API key must start with `csk-`
 - Get a valid key from [cerebras.ai](https://cerebras.ai)
 - Check for typos or extra spaces
@@ -54,6 +60,7 @@ Warning: API key appears to be a placeholder
 #### Error: Rate limit exceeded
 
 **Symptom:**
+
 ```
 RateLimitError: 429 Too Many Requests
 ```
@@ -61,21 +68,25 @@ RateLimitError: 429 Too Many Requests
 **Solutions:**
 
 1. **Wait for reset:**
+
    - Per-minute limits: 60 seconds
    - Daily limits: midnight UTC
 
-2. **Reduce parallel workers:**
+1. **Reduce parallel workers:**
+
    ```bash
    cerebrate-file . --recurse "**/*.md" --workers 2
    ```
 
-3. **Process in batches:**
+1. **Process in batches:**
+
    ```bash
    # Process 10 files at a time
    find . -name "*.md" | head -10 | xargs -I {} cerebrate-file {}
    ```
 
-4. **Check remaining quota:**
+1. **Check remaining quota:**
+
    ```bash
    cerebrate-file small.txt --verbose | grep "Remaining"
    ```
@@ -85,6 +96,7 @@ RateLimitError: 429 Too Many Requests
 #### Error: Context length exceeded
 
 **Symptom:**
+
 ```
 TokenLimitError: Maximum context length is 131072 tokens
 ```
@@ -92,21 +104,25 @@ TokenLimitError: Maximum context length is 131072 tokens
 **Solutions:**
 
 1. **Reduce chunk size:**
+
    ```bash
    cerebrate-file large.md --chunk_size 24000
    ```
 
-2. **Lower completion ratio:**
+1. **Lower completion ratio:**
+
    ```bash
    cerebrate-file doc.md --max_tokens_ratio 50
    ```
 
-3. **Reduce sample size:**
+1. **Reduce sample size:**
+
    ```bash
    cerebrate-file doc.md --sample_size 100
    ```
 
-4. **Use simpler prompts:**
+1. **Use simpler prompts:**
+
    - Shorter instructions = fewer tokens
    - Remove redundant instructions
 
@@ -115,6 +131,7 @@ TokenLimitError: Maximum context length is 131072 tokens
 #### Error: File not found
 
 **Symptom:**
+
 ```
 FileNotFoundError: [Errno 2] No such file or directory
 ```
@@ -122,17 +139,20 @@ FileNotFoundError: [Errno 2] No such file or directory
 **Solutions:**
 
 1. **Check file path:**
+
    ```bash
    ls -la input.md
    pwd  # Verify current directory
    ```
 
-2. **Use absolute paths:**
+1. **Use absolute paths:**
+
    ```bash
    cerebrate-file /full/path/to/file.md
    ```
 
-3. **Check permissions:**
+1. **Check permissions:**
+
    ```bash
    ls -la file.md
    chmod 644 file.md  # If needed
@@ -141,6 +161,7 @@ FileNotFoundError: [Errno 2] No such file or directory
 #### Error: Permission denied
 
 **Symptom:**
+
 ```
 PermissionError: [Errno 13] Permission denied
 ```
@@ -148,18 +169,21 @@ PermissionError: [Errno 13] Permission denied
 **Solutions:**
 
 1. **Check file permissions:**
+
    ```bash
    chmod 644 input.md  # Read permission
    chmod 755 output_dir/  # Directory access
    ```
 
-2. **Check output directory:**
+1. **Check output directory:**
+
    ```bash
    mkdir -p output
    chmod 755 output
    ```
 
-3. **Run with appropriate user:**
+1. **Run with appropriate user:**
+
    ```bash
    sudo chown $USER:$USER file.md
    ```
@@ -169,6 +193,7 @@ PermissionError: [Errno 13] Permission denied
 #### Error: Connection timeout
 
 **Symptom:**
+
 ```
 NetworkError: HTTPSConnectionPool timeout
 ```
@@ -176,22 +201,26 @@ NetworkError: HTTPSConnectionPool timeout
 **Solutions:**
 
 1. **Check internet connection:**
+
    ```bash
    ping api.cerebras.ai
    curl https://api.cerebras.ai
    ```
 
-2. **Configure proxy if needed:**
+1. **Configure proxy if needed:**
+
    ```bash
    export HTTPS_PROXY="http://proxy:8080"
    ```
 
-3. **Increase timeout (in code):**
+1. **Increase timeout (in code):**
+
    ```python
    client = CerebrasClient(api_key, timeout=60)
    ```
 
-4. **Retry with verbose mode:**
+1. **Retry with verbose mode:**
+
    ```bash
    cerebrate-file doc.md --verbose
    ```
@@ -201,6 +230,7 @@ NetworkError: HTTPSConnectionPool timeout
 #### Error: No chunks created
 
 **Symptom:**
+
 ```
 ValueError: No chunks were created from the input
 ```
@@ -208,17 +238,20 @@ ValueError: No chunks were created from the input
 **Solutions:**
 
 1. **Check file content:**
+
    ```bash
    wc -l input.md  # Check if file has content
    file input.md    # Check file type
    ```
 
-2. **Try different format:**
+1. **Try different format:**
+
    ```bash
    cerebrate-file doc.md --data_format text
    ```
 
-3. **Check encoding:**
+1. **Check encoding:**
+
    ```bash
    file -bi input.md  # Check encoding
    iconv -f ISO-8859-1 -t UTF-8 input.md > input_utf8.md
@@ -227,11 +260,13 @@ ValueError: No chunks were created from the input
 #### Error: Chunks too large
 
 **Symptom:**
+
 ```
 Chunk size exceeds maximum token limit
 ```
 
 **Solution:**
+
 ```bash
 cerebrate-file doc.md --chunk_size 16000
 ```
@@ -243,15 +278,18 @@ cerebrate-file doc.md --chunk_size 16000
 **Solutions:**
 
 1. **Increase token ratio:**
+
    ```bash
    cerebrate-file doc.md --max_tokens_ratio 150
    ```
 
-2. **Check for rate limiting:**
+1. **Check for rate limiting:**
+
    - Look for incomplete responses
    - Add `--verbose` to see details
 
-3. **Process smaller chunks:**
+1. **Process smaller chunks:**
+
    ```bash
    cerebrate-file doc.md --chunk_size 24000
    ```
@@ -261,16 +299,19 @@ cerebrate-file doc.md --chunk_size 16000
 **Solutions:**
 
 1. **Use appropriate format:**
+
    ```bash
    cerebrate-file doc.md --data_format markdown
    ```
 
-2. **Preserve frontmatter:**
+1. **Preserve frontmatter:**
+
    ```bash
    cerebrate-file doc.md --explain
    ```
 
-3. **Check prompt instructions:**
+1. **Check prompt instructions:**
+
    - Ensure prompt doesn't conflict with format
    - Test with simpler prompts first
 
@@ -279,6 +320,7 @@ cerebrate-file doc.md --chunk_size 16000
 #### Error: Invalid glob pattern
 
 **Symptom:**
+
 ```
 ValueError: Invalid pattern: **/*.{md,txt}
 ```
@@ -286,16 +328,19 @@ ValueError: Invalid pattern: **/*.{md,txt}
 **Solutions:**
 
 1. **Quote the pattern:**
+
    ```bash
    cerebrate-file . --recurse "**/*.{md,txt}"
    ```
 
-2. **Use simpler patterns:**
+1. **Use simpler patterns:**
+
    ```bash
    cerebrate-file . --recurse "**/*.md"
    ```
 
-3. **Test pattern first:**
+1. **Test pattern first:**
+
    ```bash
    find . -name "*.md"  # Verify files exist
    ```
@@ -305,12 +350,14 @@ ValueError: Invalid pattern: **/*.{md,txt}
 **Solutions:**
 
 1. **Check current directory:**
+
    ```bash
    pwd
    ls -la
    ```
 
-2. **Use correct pattern:**
+1. **Use correct pattern:**
+
    ```bash
    # Current directory only
    --recurse "*.md"
@@ -322,7 +369,8 @@ ValueError: Invalid pattern: **/*.{md,txt}
    --recurse "docs/**/*.md"
    ```
 
-3. **Check file extensions:**
+1. **Check file extensions:**
+
    ```bash
    find . -type f | head -20
    ```
@@ -334,21 +382,25 @@ ValueError: Invalid pattern: **/*.{md,txt}
 **Solutions:**
 
 1. **Increase workers:**
+
    ```bash
    cerebrate-file . --recurse "**/*.md" --workers 8
    ```
 
-2. **Use larger chunks:**
+1. **Use larger chunks:**
+
    ```bash
    cerebrate-file doc.md --chunk_size 48000
    ```
 
-3. **Reduce sample size:**
+1. **Reduce sample size:**
+
    ```bash
    cerebrate-file doc.md --sample_size 100
    ```
 
-4. **Check system resources:**
+1. **Check system resources:**
+
    ```bash
    top  # Check CPU and memory
    df -h  # Check disk space
@@ -359,16 +411,19 @@ ValueError: Invalid pattern: **/*.{md,txt}
 **Solutions:**
 
 1. **Process sequentially:**
+
    ```bash
    cerebrate-file . --recurse "**/*.md" --workers 1
    ```
 
-2. **Smaller chunks:**
+1. **Smaller chunks:**
+
    ```bash
    cerebrate-file large.md --chunk_size 16000
    ```
 
-3. **Process in batches:**
+1. **Process in batches:**
+
    ```bash
    for file in *.md; do
      cerebrate-file "$file"
@@ -380,28 +435,28 @@ ValueError: Invalid pattern: **/*.{md,txt}
 
 ### API Errors
 
-| Error Code | Meaning | Solution |
-|------------|---------|----------|
-| 400 | Bad Request | Check prompt and parameters |
-| 401 | Unauthorized | Verify API key |
-| 403 | Forbidden | Check API key permissions |
-| 429 | Rate Limited | Wait and retry |
-| 500 | Server Error | Retry later |
-| 503 | Service Unavailable | API maintenance, retry later |
+| Error Code | Meaning             | Solution                     |
+| ---------- | ------------------- | ---------------------------- |
+| 400        | Bad Request         | Check prompt and parameters  |
+| 401        | Unauthorized        | Verify API key               |
+| 403        | Forbidden           | Check API key permissions    |
+| 429        | Rate Limited        | Wait and retry               |
+| 500        | Server Error        | Retry later                  |
+| 503        | Service Unavailable | API maintenance, retry later |
 
 ### Exit Codes
 
-| Code | Meaning | Typical Cause |
-|------|---------|---------------|
-| 0 | Success | Normal completion |
-| 1 | General Error | Various issues |
-| 2 | Invalid Arguments | Bad CLI parameters |
-| 3 | API Key Not Found | Missing CEREBRAS_API_KEY |
-| 4 | File Not Found | Input file doesn't exist |
-| 5 | Permission Denied | File access issues |
-| 6 | API Error | Cerebras API problem |
-| 7 | Rate Limit | Too many requests |
-| 8 | Network Error | Connection issues |
+| Code | Meaning           | Typical Cause            |
+| ---- | ----------------- | ------------------------ |
+| 0    | Success           | Normal completion        |
+| 1    | General Error     | Various issues           |
+| 2    | Invalid Arguments | Bad CLI parameters       |
+| 3    | API Key Not Found | Missing CEREBRAS_API_KEY |
+| 4    | File Not Found    | Input file doesn't exist |
+| 5    | Permission Denied | File access issues       |
+| 6    | API Error         | Cerebras API problem     |
+| 7    | Rate Limit        | Too many requests        |
+| 8    | Network Error     | Connection issues        |
 
 ## Debugging Techniques
 
@@ -465,23 +520,23 @@ watch -n 2 'ls -la output/'
 ### Resources
 
 1. **Documentation**: [Full documentation](https://twardoch.github.io/cerebrate-file/)
-2. **GitHub Issues**: [Report bugs](https://github.com/twardoch/cerebrate-file/issues)
-3. **Discussions**: [Ask questions](https://github.com/twardoch/cerebrate-file/discussions)
+1. **GitHub Issues**: [Report bugs](https://github.com/twardoch/cerebrate-file/issues)
+1. **Discussions**: [Ask questions](https://github.com/twardoch/cerebrate-file/discussions)
 
 ### Reporting Issues
 
 When reporting issues, include:
 
 1. **Error message**: Complete error output
-2. **Command**: Exact command used
-3. **Environment**:
+1. **Command**: Exact command used
+1. **Environment**:
    ```bash
    cerebrate-file --version
    python --version
    echo $CEREBRAS_API_KEY | head -c 10
    ```
-4. **File sample**: Small reproducing example
-5. **Verbose output**: Run with `--verbose`
+1. **File sample**: Small reproducing example
+1. **Verbose output**: Run with `--verbose`
 
 ### Support Checklist
 

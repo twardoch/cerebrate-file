@@ -5,18 +5,20 @@ nav_order: 4
 ---
 
 # CLI Reference
+
 {: .no_toc }
 
 Complete reference for all command-line options
 {: .fs-6 .fw-300 }
 
 ## Table of contents
+
 {: .no_toc .text-delta }
 
 1. TOC
-{:toc}
+   {:toc}
 
----
+______________________________________________________________________
 
 ## Synopsis
 
@@ -29,6 +31,7 @@ Process large documents by chunking for Cerebras zai-glm-4.6 model.
 ## Positional Arguments
 
 ### INPUT_DATA
+
 {: .d-inline-block }
 
 Required
@@ -154,6 +157,7 @@ Enable recursive file processing with glob pattern.
   - `--recurse "src/**/*.txt"` - Specific subdirectory
 
 Patterns support:
+
 - `*` - Match any characters (except path separator)
 - `**` - Match any characters including path separators
 - `?` - Match single character
@@ -225,6 +229,7 @@ Enable detailed debug logging.
 - **Usage**: `--verbose` or `-v`
 
 Shows:
+
 - Token counts for each chunk
 - API request/response details
 - Rate limit information
@@ -240,6 +245,7 @@ Enable metadata extraction and processing.
 - **Usage**: `--explain` or `-e`
 
 Extracts/generates:
+
 - Document title
 - Author information
 - Document ID
@@ -255,6 +261,7 @@ Perform chunking without making API calls.
 - **Usage**: `--dry_run`
 
 Useful for:
+
 - Testing chunk configurations
 - Validating patterns
 - Debugging issues
@@ -381,6 +388,7 @@ Cerebras API has the following limits:
 - **Per Day**: 1000 requests
 
 The tool automatically handles rate limiting with:
+
 - Exponential backoff
 - Automatic retry
 - Clear status messages
@@ -389,31 +397,35 @@ The tool automatically handles rate limiting with:
 ## Performance Tips
 
 1. **Chunk Size**: Larger chunks (48K-64K) preserve context better
-2. **Workers**: Use 4-8 workers for optimal throughput
-3. **Sample Size**: 200-500 tokens usually sufficient
-4. **Data Format**: Match format to content type
-5. **Temperature**: Lower values (0.3-0.5) for consistency
+1. **Workers**: Use 4-8 workers for optimal throughput
+1. **Sample Size**: 200-500 tokens usually sufficient
+1. **Data Format**: Match format to content type
+1. **Temperature**: Lower values (0.3-0.5) for consistency
 
 ## Troubleshooting
 
 ### Common Issues
 
 **API Key not found:**
+
 ```bash
 export CEREBRAS_API_KEY="csk-your-key"
 ```
 
 **Rate limit exceeded:**
+
 - Wait for limit reset
 - Reduce `--workers` count
 - Process in smaller batches
 
 **Out of memory:**
+
 - Reduce `--chunk_size`
 - Process fewer files at once
 - Close other applications
 
 **Network errors:**
+
 - Check internet connection
 - Verify proxy settings
 - Try with `--verbose` for details

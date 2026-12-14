@@ -5,18 +5,20 @@ nav_order: 5
 ---
 
 # Configuration
+
 {: .no_toc }
 
 Configure Cerebrate File for optimal performance
 {: .fs-6 .fw-300 }
 
 ## Table of contents
+
 {: .no_toc .text-delta }
 
 1. TOC
-{:toc}
+   {:toc}
 
----
+______________________________________________________________________
 
 ## Environment Configuration
 
@@ -39,13 +41,15 @@ source ~/.bashrc
 ### Security Best Practices
 
 1. **Never commit API keys**:
+
    ```bash
    # Add to .gitignore
    echo ".env" >> .gitignore
    echo "*.key" >> .gitignore
    ```
 
-2. **Use secure storage**:
+1. **Use secure storage**:
+
    ```bash
    # macOS Keychain
    security add-generic-password -a "$USER" -s "CEREBRAS_API_KEY" -w "csk-..."
@@ -54,7 +58,8 @@ source ~/.bashrc
    secret-tool store --label="Cerebras API Key" api cerebras
    ```
 
-3. **Restrict file permissions**:
+1. **Restrict file permissions**:
+
    ```bash
    chmod 600 .env
    ```
@@ -63,13 +68,13 @@ source ~/.bashrc
 
 ### Optimal Chunk Sizes by Content Type
 
-| Content Type | Recommended Size | Sample Size | Format |
-|-------------|-----------------|-------------|---------|
-| **Documentation** | 32,000 | 200 | markdown |
-| **Source Code** | 24,000 | 300 | code |
-| **Articles** | 48,000 | 400 | semantic |
-| **Data/CSV** | 16,000 | 100 | text |
-| **Books/Novels** | 64,000 | 500 | semantic |
+| Content Type      | Recommended Size | Sample Size | Format   |
+| ----------------- | ---------------- | ----------- | -------- |
+| **Documentation** | 32,000           | 200         | markdown |
+| **Source Code**   | 24,000           | 300         | code     |
+| **Articles**      | 48,000           | 400         | semantic |
+| **Data/CSV**      | 16,000           | 100         | text     |
+| **Books/Novels**  | 64,000           | 500         | semantic |
 
 ### Chunking Strategy Selection
 
@@ -97,22 +102,22 @@ cerebrate-file article.txt \
 
 ### Temperature Guidelines
 
-| Use Case | Temperature | Description |
-|----------|------------|-------------|
-| **Technical Documentation** | 0.3 | High consistency, minimal variation |
-| **Code Generation** | 0.4 | Reliable, predictable output |
-| **General Content** | 0.7 | Balanced creativity and coherence |
-| **Creative Writing** | 0.9 | Maximum creativity and variety |
-| **Translations** | 0.5 | Accurate with some flexibility |
+| Use Case                    | Temperature | Description                         |
+| --------------------------- | ----------- | ----------------------------------- |
+| **Technical Documentation** | 0.3         | High consistency, minimal variation |
+| **Code Generation**         | 0.4         | Reliable, predictable output        |
+| **General Content**         | 0.7         | Balanced creativity and coherence   |
+| **Creative Writing**        | 0.9         | Maximum creativity and variety      |
+| **Translations**            | 0.5         | Accurate with some flexibility      |
 
 ### Top-p Recommendations
 
-| Use Case | Top-p | Effect |
-|----------|-------|--------|
-| **Formal Writing** | 0.7 | Focused vocabulary |
-| **Technical Content** | 0.75 | Balanced selection |
-| **General Purpose** | 0.8 | Default setting |
-| **Creative Content** | 0.95 | Diverse vocabulary |
+| Use Case              | Top-p | Effect             |
+| --------------------- | ----- | ------------------ |
+| **Formal Writing**    | 0.7   | Focused vocabulary |
+| **Technical Content** | 0.75  | Balanced selection |
+| **General Purpose**   | 0.8   | Default setting    |
+| **Creative Content**  | 0.95  | Diverse vocabulary |
 
 ### Combined Settings Examples
 
@@ -451,13 +456,13 @@ cerebrate-file small.txt --verbose | grep "Remaining"
 ## Best Practices Summary
 
 1. **Always use appropriate chunk sizes** for your content type
-2. **Set temperature based on desired consistency**
-3. **Organize prompts in reusable files**
-4. **Monitor rate limits** to avoid disruption
-5. **Use workers wisely** based on system resources
-6. **Create scripts** for repeated workflows
-7. **Keep API keys secure** and never commit them
-8. **Test with dry runs** before processing large batches
+1. **Set temperature based on desired consistency**
+1. **Organize prompts in reusable files**
+1. **Monitor rate limits** to avoid disruption
+1. **Use workers wisely** based on system resources
+1. **Create scripts** for repeated workflows
+1. **Keep API keys secure** and never commit them
+1. **Test with dry runs** before processing large batches
 
 ## Next Steps
 

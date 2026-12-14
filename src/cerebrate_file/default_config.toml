@@ -11,11 +11,11 @@
 # Default parameters for model inference
 # ------------------------------------------------------------------------------
 [inference]
-temperature = 0.98  # Sampling temperature (0.0-2.0)
-top_p = 0.8  # Nucleus sampling parameter (0.0-1.0)
-max_tokens_ratio = 100  # Completion budget as % of chunk size
-chunk_size = 32000  # Target maximum input chunk size in tokens
-sample_size = 200  # Number of tokens for continuity examples
+temperature = 0.98     # Sampling temperature (0.0-2.0)
+top_p = 0.8            # Nucleus sampling parameter (0.0-1.0)
+max_tokens_ratio = 100 # Completion budget as % of chunk size
+chunk_size = 32000     # Target maximum input chunk size in tokens
+sample_size = 200      # Number of tokens for continuity examples
 
 # ------------------------------------------------------------------------------
 # PRIMARY MODEL CONFIGURATION
@@ -24,7 +24,7 @@ sample_size = 200  # Number of tokens for continuity examples
 [models.primary]
 name = "zai-glm-4.7"
 provider = "cerebras"
-api_key_env = "CEREBRAS_API_KEY"  # Environment variable containing API key
+api_key_env = "CEREBRAS_API_KEY" # Environment variable containing API key
 # api_base is not needed for Cerebras (uses SDK default)
 # Model-specific limits
 max_context_tokens = 131000
@@ -39,11 +39,11 @@ max_output_tokens = 40960
 # ------------------------------------------------------------------------------
 
 [models.fallback1]
-enabled = true  # Set to true to enable this fallback
-name = "zai-org/GLM-4.7"  # Model name
-provider = "chutes"  # Provider type (openai, together, groq, etc.)
-api_key_env = "CHUTES_API_KEY"  # Environment variable containing API key
-api_base = "https://llm.chutes.ai/v1"  # Optional: custom API base URL for OpenAI-compatible APIs
+enabled = true                        # Set to true to enable this fallback
+name = "zai-org/GLM-4.7"              # Model name
+provider = "chutes"                   # Provider type (openai, together, groq, etc.)
+api_key_env = "CHUTES_API_KEY"        # Environment variable containing API key
+api_base = "https://llm.chutes.ai/v1" # Optional: custom API base URL for OpenAI-compatible APIs
 # Model-specific limits (adjust based on provider)
 max_context_tokens = 131000
 max_output_tokens = 40960
@@ -62,11 +62,11 @@ max_output_tokens = 2048
 # Safety margins and backoff settings
 # ------------------------------------------------------------------------------
 [rate_limiting]
-tokens_safety_margin = 50000  # Reserve tokens for other instances
-requests_safety_margin = 100  # Reserve requests for other instances
-max_retry_attempts = 2  # Maximum retry attempts before fallback
-fallback_on_rate_limit = true  # Whether to use fallback on rate limit errors
-fallback_on_quota_exceeded = true  # Whether to use fallback on quota errors
+tokens_safety_margin = 50000      # Reserve tokens for other instances
+requests_safety_margin = 100      # Reserve requests for other instances
+max_retry_attempts = 2            # Maximum retry attempts before fallback
+fallback_on_rate_limit = true     # Whether to use fallback on rate limit errors
+fallback_on_quota_exceeded = true # Whether to use fallback on quota errors
 
 # ------------------------------------------------------------------------------
 # LOGGING CONFIGURATION

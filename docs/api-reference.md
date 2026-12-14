@@ -581,13 +581,13 @@ display(Markdown(result))
 ## Best Practices
 
 1. **Error Handling**: Always wrap API calls in try-except blocks
-2. **Rate Limiting**: Implement backoff and retry logic
-3. **Token Management**: Check token counts before processing
-4. **Memory Usage**: Process large batches in chunks
-5. **API Key Security**: Never hardcode API keys
-6. **Logging**: Use verbose mode for debugging
-7. **Testing**: Test with small files first
-8. **Validation**: Validate inputs before processing
+1. **Rate Limiting**: Implement backoff and retry logic
+1. **Token Management**: Check token counts before processing
+1. **Memory Usage**: Process large batches in chunks
+1. **API Key Security**: Never hardcode API keys
+1. **Logging**: Use verbose mode for debugging
+1. **Testing**: Test with small files first
+1. **Validation**: Validate inputs before processing
 
 ## Next Steps
 

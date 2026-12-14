@@ -86,13 +86,13 @@ Runnable examples are in [`examples/library_text.py`](examples/library_text.py) 
 
 The document is split into chunks using one of five strategies selected by `--data-format`:
 
-| Mode | Best for |
-|---|---|
+| Mode                 | Best for                                           |
+| -------------------- | -------------------------------------------------- |
 | `markdown` (default) | Markdown files — splits at headings and paragraphs |
-| `text` | Plain prose — splits at sentence boundaries |
-| `semantic` | Mixed content — semantic similarity grouping |
-| `code` | Source code — splits at function/class boundaries |
-| `xml` | XML/HTML — splits at element boundaries |
+| `text`               | Plain prose — splits at sentence boundaries        |
+| `semantic`           | Mixed content — semantic similarity grouping       |
+| `code`               | Source code — splits at function/class boundaries  |
+| `xml`                | XML/HTML — splits at element boundaries            |
 
 Each chunk is sized to fit within the model's context window alongside the system prompt and the continuity block. The completion budget (how many tokens the model can write back) is automatically calculated as a percentage of the input chunk size, with a generous minimum so reasoning-heavy models have room to think before outputting.
 
@@ -128,8 +128,8 @@ cerebrate-file <input> [output] [options]
 Settings load from three locations in order (later overrides earlier):
 
 1. Built-in defaults (in the package)
-2. `~/.config/cerebrate-file/config.toml`
-3. `.cerebrate-file.toml` in the current directory
+1. `~/.config/cerebrate-file/config.toml`
+1. `.cerebrate-file.toml` in the current directory
 
 ```toml
 [inference]

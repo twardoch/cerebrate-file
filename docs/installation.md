@@ -1,21 +1,23 @@
 Here's the edited version of your document with improvements for clarity, conciseness, and tone:
 
----
+______________________________________________________________________
 
 layout: default
 title: Installation
 nav_order: 2
 
 # Installation
+
 {: .no_toc }
 
 ## Table of contents
+
 {: .no_toc .text-delta }
 
 1. TOC
-{:toc}
+   {:toc}
 
----
+______________________________________________________________________
 
 ## Prerequisites
 
@@ -115,11 +117,12 @@ $env:CEREBRAS_API_KEY="csk-your-api-key-here"
 Alternatively, store the key in a `.env` file:
 
 1. Create `.env` in your project directory:
+
    ```bash
    echo 'CEREBRAS_API_KEY=csk-your-api-key-here' > .env
    ```
 
-2. Cerebrate File will automatically load it when run from that directory.
+1. Cerebrate File will automatically load it when run from that directory.
 
 **Security Reminder**: Don’t commit `.env` files to version control. Add `.env` to `.gitignore`.
 
@@ -140,6 +143,7 @@ cerebrate-file --version
 Cerebrate File automatically installs these:
 
 ### Core
+
 - `cerebras-cloud-sdk>=1.0.0` - Cerebras AI API client
 - `python-dotenv>=1.0.0` - Environment variable handling
 - `fire>=0.7.1` - CLI framework
@@ -148,11 +152,13 @@ Cerebrate File automatically installs these:
 - `rich>=13.0.0` - Terminal formatting
 
 ### Processing
+
 - `semantic-text-splitter>=0.19.2` - Text chunking
 - `qwen-tokenizer>=0.1.2` - Token counting
 - `python-frontmatter>=1.1.0` - Frontmatter parsing
 
 ### Optional (Development Only)
+
 - `pytest>=8.3.4` - Testing
 - `pytest-cov>=6.0.0` - Coverage reporting
 - `pytest-mock>=3.14.0` - Mocking tools
@@ -210,34 +216,45 @@ uv pip uninstall cerebrate-file
 ### Common Errors
 
 #### Python Version Too Old
+
 ```
 ERROR: cerebrate-file requires Python >=3.9
 ```
+
 **Fix**: Upgrade Python.
 
 #### Missing Dependencies
+
 ```
 ModuleNotFoundError: No module named 'cerebras_cloud_sdk'
 ```
+
 **Fix**: Reinstall:
+
 ```bash
 pip install --force-reinstall cerebrate-file
 ```
 
 #### Permission Denied
+
 ```
 ERROR: Could not install packages due to an EnvironmentError: [Errno 13] Permission denied
 ```
+
 **Fix**: Install for current user:
+
 ```bash
 pip install --user cerebrate-file
 ```
 
 #### SSL Certificate Error
+
 ```
 ssl.SSLCertVerificationError: certificate verify failed
 ```
+
 **Fix**: Update certificates or bypass verification:
+
 ```bash
 pip install --trusted-host pypi.org cerebrate-file
 ```
@@ -247,8 +264,8 @@ pip install --trusted-host pypi.org cerebrate-file
 If issues persist:
 
 1. Review the [Troubleshooting Guide](troubleshooting/)
-2. Search [GitHub Issues](https://github.com/twardoch/cerebrate-file/issues)
-3. Open a new issue including:
+1. Search [GitHub Issues](https://github.com/twardoch/cerebrate-file/issues)
+1. Open a new issue including:
    - Python version
    - Installation method
    - Full error message
@@ -257,10 +274,11 @@ If issues persist:
 ## Next Steps
 
 After installation, explore:
+
 - [Usage Guide](usage/) - How to use Cerebrate File
 - [Configuration](configuration/) - Customize settings
 - [Examples](examples/) - Real-world workflows
 
---- 
+______________________________________________________________________
 
 This edit removes fluff, simplifies structure, tightens technical descriptions, and adds a subtle dry humor where appropriate without losing any critical information. Let me know if you'd like a markdown-to-HTML version or want this tailored for a specific audience.

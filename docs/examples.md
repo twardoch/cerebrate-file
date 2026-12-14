@@ -6,17 +6,19 @@ has_children: true
 ---
 
 # Examples
+
 {: .no_toc }
 
 Practical use cases for Cerebrate File
 
 ## Table of contents
+
 {: .no_toc .text-delta }
 
 1. TOC
-{:toc}
+   {:toc}
 
----
+______________________________________________________________________
 
 ## Documentation Processing
 
@@ -434,13 +436,13 @@ cerebrate-file "$TRANS_DIR" \
 ## Tips for Examples
 
 1. **Start small**: Test with small files first
-2. **Use dry run**: Verify chunking before processing
-3. **Save prompts**: Reuse successful instruction files
-4. **Monitor progress**: Use verbose mode for debugging
-5. **Tune parameters**: Adjust based on results
-6. **Handle errors**: Add error checking to scripts
-7. **Document workflows**: Save successful commands
-8. **Version control**: Track changes in processed files
+1. **Use dry run**: Verify chunking before processing
+1. **Save prompts**: Reuse successful instruction files
+1. **Monitor progress**: Use verbose mode for debugging
+1. **Tune parameters**: Adjust based on results
+1. **Handle errors**: Add error checking to scripts
+1. **Document workflows**: Save successful commands
+1. **Version control**: Track changes in processed files
 
 ## Next Steps
 

@@ -5,11 +5,13 @@ This directory contains pre-configured prompts for common use cases with `cerebr
 ## Available Prompts
 
 ### fix-pdf-extracted-text.xml
-**Purpose**: Clean up poorly extracted PDF text  
+
+**Purpose**: Clean up poorly extracted PDF text\
 **Usage**: `cerebrate-file input.txt --file-prompt fix-pdf-extracted-text.xml`
 
 Fixes common PDF extraction issues:
-- Line-ending hyphens (e.g., "docu-\nment" → "document")
+
+- Line-ending hyphens (e.g., "docu-\\nment" → "document")
 - Page numbers, headers, footers
 - OCR errors and character substitutions
 - Broken paragraph formatting
@@ -20,16 +22,19 @@ Fixes common PDF extraction issues:
 Reference prompts in three ways:
 
 1. **By name** (for library prompts):
+
    ```bash
    cerebrate-file input.txt --file-prompt fix-pdf-extracted-text.xml
    ```
 
-2. **By absolute path** (for custom prompts):
+1. **By absolute path** (for custom prompts):
+
    ```bash
    cerebrate-file input.txt --file-prompt /path/to/custom-prompt.xml
    ```
 
-3. **By relative path** (for project-specific prompts):
+1. **By relative path** (for project-specific prompts):
+
    ```bash
    cerebrate-file input.txt --file-prompt ./prompts/my-prompt.xml
    ```
@@ -39,8 +44,8 @@ Reference prompts in three ways:
 Add your own prompts to the library:
 
 1. Create your prompt file with any extension (`.xml`, `.txt`, `.md`, etc.)
-2. Place it in this directory
-3. Reinstall the package to make it available by name
+1. Place it in this directory
+1. Reinstall the package to make it available by name
 
 ## Prompt Format
 

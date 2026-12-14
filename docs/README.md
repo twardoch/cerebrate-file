@@ -17,17 +17,19 @@ https://twardoch.github.io/cerebrate-file/
 ### Setup
 
 1. Install dependencies:
+
    ```bash
    cd docs
    bundle install
    ```
 
-2. Serve locally:
+1. Serve locally:
+
    ```bash
    bundle exec jekyll serve
    ```
 
-3. View at: http://localhost:4000/cerebrate-file/
+1. View at: http://localhost:4000/cerebrate-file/
 
 ### Docker Alternative
 
@@ -60,7 +62,7 @@ docs/
 ## Adding New Pages
 
 1. Create a new `.md` file
-2. Add front matter:
+1. Add front matter:
    ```yaml
    ---
    layout: default
@@ -68,11 +70,12 @@ docs/
    nav_order: 10
    ---
    ```
-3. Write content in Markdown
+1. Write content in Markdown
 
 ## Theme Resources
 
 This site uses the Just-the-Docs theme:
+
 - [Theme documentation](https://just-the-docs.github.io/just-the-docs/)
 - [Theme repository](https://github.com/just-the-docs/just-the-docs)
 
@@ -83,15 +86,17 @@ Documentation is automatically deployed to GitHub Pages when pushed to the main 
 ### Manual Deployment
 
 1. Build the site:
+
    ```bash
    bundle exec jekyll build
    ```
 
-2. The built site is in `_site/`
+1. The built site is in `_site/`
 
 ## Configuration
 
 Key settings in `_config.yml`:
+
 - `remote_theme`: Uses Just-the-Docs theme
 - `baseurl`: Set to `/cerebrate-file` for GitHub Pages
 - `search_enabled`: Enables built-in search
@@ -100,8 +105,8 @@ Key settings in `_config.yml`:
 ## Contributing
 
 1. Make changes to markdown files
-2. Test locally with `bundle exec jekyll serve`
-3. Submit pull request
+1. Test locally with `bundle exec jekyll serve`
+1. Submit pull request
 
 ## License
 

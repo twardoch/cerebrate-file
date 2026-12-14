@@ -10,41 +10,40 @@
 # Core package information used by PyPI and package managers.
 #------------------------------------------------------------------------------
 [project]
-name = 'cerebrate-file' # Package name on PyPI
-description = '' # Short description
-readme = 'README.md' # Path to README file
+name = 'cerebrate-file'    # Package name on PyPI
+description = ''           # Short description
+readme = 'README.md'       # Path to README file
 requires-python = '>=3.10' # Minimum Python version
-keywords = [
-] # Keywords for PyPI search
-dynamic = ["version"] # Fields set dynamically at build time
+keywords = []              # Keywords for PyPI search
+dynamic = ["version"]      # Fields set dynamically at build time
 
 # PyPI classifiers for package categorization
 classifiers = [
-    'Development Status :: 4 - Beta', # Package maturity level
-    'Programming Language :: Python',
-    'Programming Language :: Python :: 3.10',
-    'Programming Language :: Python :: 3.11',
-    'Programming Language :: Python :: 3.12',
-    'Programming Language :: Python :: Implementation :: CPython',
-    'Programming Language :: Python :: Implementation :: PyPy',
-    'Operating System :: OS Independent',
-    'License :: OSI Approved :: MIT License',
-    'Intended Audience :: Developers',
+  'Development Status :: 4 - Beta',                              # Package maturity level
+  'Programming Language :: Python',
+  'Programming Language :: Python :: 3.10',
+  'Programming Language :: Python :: 3.11',
+  'Programming Language :: Python :: 3.12',
+  'Programming Language :: Python :: Implementation :: CPython',
+  'Programming Language :: Python :: Implementation :: PyPy',
+  'Operating System :: OS Independent',
+  'License :: OSI Approved :: MIT License',
+  'Intended Audience :: Developers',
 ]
 
 dependencies = [
-    "fire>=0.6.0",
-    "loguru>=0.7.0",
-    "python-dotenv>=1.0.0",
-    "tenacity>=8.2.0",
-    "cerebras-cloud-sdk>=1.0.0",
-    "semantic-text-splitter>=0.13.0",
-    "qwen-tokenizer>=0.0.8",
-    "rich>=13.0.0",
-    "python-frontmatter>=1.1.0",
-    "openai>=1.0.0",              # For OpenAI-compatible fallback APIs
-    "tomli>=2.0.0; python_version < '3.11'",  # TOML parsing for Python <3.11
-    "pathspec>=0.12.1",
+  "fire>=0.6.0",
+  "loguru>=0.7.0",
+  "python-dotenv>=1.0.0",
+  "tenacity>=8.2.0",
+  "cerebras-cloud-sdk>=1.0.0",
+  "semantic-text-splitter>=0.13.0",
+  "qwen-tokenizer>=0.0.8",
+  "rich>=13.0.0",
+  "python-frontmatter>=1.1.0",
+  "openai>=1.0.0",                         # For OpenAI-compatible fallback APIs
+  "tomli>=2.0.0; python_version < '3.11'", # TOML parsing for Python <3.11
+  "pathspec>=0.12.1",
 ]
 
 # Author information
@@ -69,36 +68,35 @@ Source = 'https://github.com/twardoch/cerebrate-file'
 
 # Development tools
 dev = [
-    'pre-commit>=4.1.0', # Pre-commit hook manager - Keep pre-commit as is, update if newer pre-commit version is required
-    'ruff>=0.9.7', # Linting and formatting - Keep ruff as is, update if newer ruff version is required
-    'mypy>=1.15.0', # Type checking - Keep mypy as is, update if newer mypy version is required
-    'absolufy-imports>=0.3.1', # Convert relative imports to absolute - Keep absolufy-imports as is, update if newer absolufy-imports version is required
-    'pyupgrade>=3.19.1', # Upgrade Python syntax - Keep pyupgrade as is, update if newer pyupgrade version is required
-    'isort>=6.0.1', # Sort imports - Keep isort as is, update if newer isort version is required
+  'pre-commit>=4.1.0',       # Pre-commit hook manager - Keep pre-commit as is, update if newer pre-commit version is required
+  'ruff>=0.9.7',             # Linting and formatting - Keep ruff as is, update if newer ruff version is required
+  'mypy>=1.15.0',            # Type checking - Keep mypy as is, update if newer mypy version is required
+  'absolufy-imports>=0.3.1', # Convert relative imports to absolute - Keep absolufy-imports as is, update if newer absolufy-imports version is required
+  'pyupgrade>=3.19.1',       # Upgrade Python syntax - Keep pyupgrade as is, update if newer pyupgrade version is required
+  'isort>=6.0.1',            # Sort imports - Keep isort as is, update if newer isort version is required
 ]
 
 # Testing tools and frameworks
 test = [
-    'pytest>=8.3.4', # Testing framework - Keep pytest as is, update if newer pytest version is required
-    'pytest-cov>=6.0.0', # Coverage plugin for pytest - Keep pytest-cov as is, update if newer pytest-cov version is required
-    'pytest-xdist>=3.6.1', # Parallel test execution - Keep pytest-xdist as is, update if newer pytest-xdist version is required
-    'pytest-benchmark[histogram]>=5.1.0', # Benchmarking plugin - Keep pytest-benchmark as is, update if newer pytest-benchmark version is required
-    'pytest-asyncio>=0.25.3', # Async test support - Keep pytest-asyncio as is, update if newer pytest-asyncio version is required
-    'pytest-mock>=3.14.0', # `mocker` fixture used by test_api_retry
-    'pytest-timeout>=2.3.1', # Per-test timeout guards against hung parallel/API tests
-    'coverage[toml]>=7.6.12',
+  'pytest>=8.3.4',                      # Testing framework - Keep pytest as is, update if newer pytest version is required
+  'pytest-cov>=6.0.0',                  # Coverage plugin for pytest - Keep pytest-cov as is, update if newer pytest-cov version is required
+  'pytest-xdist>=3.6.1',                # Parallel test execution - Keep pytest-xdist as is, update if newer pytest-xdist version is required
+  'pytest-benchmark[histogram]>=5.1.0', # Benchmarking plugin - Keep pytest-benchmark as is, update if newer pytest-benchmark version is required
+  'pytest-asyncio>=0.25.3',             # Async test support - Keep pytest-asyncio as is, update if newer pytest-asyncio version is required
+  'pytest-mock>=3.14.0',                # `mocker` fixture used by test_api_retry
+  'pytest-timeout>=2.3.1',              # Per-test timeout guards against hung parallel/API tests
+  'coverage[toml]>=7.6.12',
 ]
 
 docs = [
-    "sphinx>=7.2.6",
-    "sphinx-rtd-theme>=2.0.0",
-    "sphinx-autodoc-typehints>=2.0.0",
-    "myst-parser>=3.0.0", # Markdown support in Sphinx
+  "sphinx>=7.2.6",
+  "sphinx-rtd-theme>=2.0.0",
+  "sphinx-autodoc-typehints>=2.0.0",
+  "myst-parser>=3.0.0",              # Markdown support in Sphinx
 ]
 
 # All optional dependencies combined
-all = [
-]
+all = []
 
 #------------------------------------------------------------------------------
 # COMMAND-LINE SCRIPTS
@@ -115,8 +113,8 @@ cerebrate-file = "cerebrate_file.__main__:main"
 # Hatchling is a modern build backend for Python packaging
 # hatch-vcs integrates with version control systems for versioning
 requires = [
-    'hatchling>=1.27.0', # Keep hatchling as is, update if newer hatchling version is required
-    'hatch-vcs>=0.4.0', # Keep hatch-vcs as is, update if newer hatch-vcs version is required
+  'hatchling>=1.27.0', # Keep hatchling as is, update if newer hatchling version is required
+  'hatch-vcs>=0.4.0',  # Keep hatch-vcs as is, update if newer hatch-vcs version is required
 ]
 build-backend = 'hatchling.build' # Specifies Hatchling as the build backend
 
@@ -129,11 +127,11 @@ build-backend = 'hatchling.build' # Specifies Hatchling as the build backend
 [tool.hatch.build]
 # Include source and project metadata in both distribution formats.
 include = [
-    "src/cerebrate_file/**",
-    "examples/**",
-    "README.md",
-    "LICENSE",
-    "pyproject.toml",
+  "src/cerebrate_file/**",
+  "examples/**",
+  "README.md",
+  "LICENSE",
+  "pyproject.toml",
 ]
 exclude = ["**/__pycache__", "**/.pytest_cache", "**/.mypy_cache"]
 
@@ -149,7 +147,7 @@ version-file = "src/cerebrate_file/__version__.py"
 
 # Version source configuration for git-tag-based semver
 [tool.hatch.version]
-source = 'vcs' # Get version from git tags or other VCS info
+source = 'vcs'                                      # Get version from git tags or other VCS info
 raw-options = { local_scheme = "no-local-version" }
 
 # Metadata handling configuration
@@ -162,11 +160,11 @@ allow-direct-references = true # Allow direct references in metadata (useful for
 #------------------------------------------------------------------------------
 [dependency-groups]
 dev = [
-    "pre-commit>=4.1.0",
-    "ruff>=0.9.7",
-    "mypy>=1.15.0",
-    "pytest>=8.3.4",
-    "pytest-cov>=6.0.0",
+  "pre-commit>=4.1.0",
+  "ruff>=0.9.7",
+  "mypy>=1.15.0",
+  "pytest>=8.3.4",
+  "pytest-cov>=6.0.0",
 ]
 
 
@@ -175,8 +173,7 @@ dev = [
 
 [tool.hatch.envs.default]
 features = ['dev', 'test', 'all']
-dependencies = [
-]
+dependencies = []
 
 # Commands available in the default environment
 [tool.hatch.envs.default.scripts]
@@ -187,10 +184,19 @@ test-cov = "pytest --cov-report=term-missing --cov-config=pyproject.toml --cov=s
 # Run type checking
 type-check = "mypy src/cerebrate_file tests"
 # Run linting and formatting
-lint = ["ruff check src/cerebrate_file tests", "ruff format --respect-gitignore src/cerebrate_file tests"]
+lint = [
+  "ruff check src/cerebrate_file tests",
+  "ruff format --respect-gitignore src/cerebrate_file tests",
+]
 # Format and fix style issues
-fmt = ["ruff format --respect-gitignore src/cerebrate_file tests", "ruff check --fix src/cerebrate_file tests"]
-fix = ["ruff check --fix --unsafe-fixes src/cerebrate_file tests", "ruff format --respect-gitignore src/cerebrate_file tests"]
+fmt = [
+  "ruff format --respect-gitignore src/cerebrate_file tests",
+  "ruff check --fix src/cerebrate_file tests",
+]
+fix = [
+  "ruff check --fix --unsafe-fixes src/cerebrate_file tests",
+  "ruff format --respect-gitignore src/cerebrate_file tests",
+]
 
 # Matrix configuration to test across multiple Python versions
 
@@ -204,7 +210,7 @@ python = ["3.10", "3.11", "3.12"]
 
 # Dedicated environment for linting and code quality checks
 [tool.hatch.envs.lint]
-detached = true # Create a separate, isolated environment
+detached = true    # Create a separate, isolated environment
 features = ['dev'] # Use dev extras  dependencies 
 
 # Linting environment commands
@@ -215,7 +221,10 @@ typing = "mypy --install-types --non-interactive {args:src/cerebrate_file tests}
 style = ["ruff check {args:.}", "ruff format --respect-gitignore {args:.}"]
 # Format and fix style issues
 fmt = ["ruff format --respect-gitignore {args:.}", "ruff check --fix {args:.}"]
-fix = ["ruff check --fix --unsafe-fixes {args:.}", "ruff format --respect-gitignore {args:.}"]
+fix = [
+  "ruff check --fix --unsafe-fixes {args:.}",
+  "ruff format --respect-gitignore {args:.}",
+]
 # Run all ops
 all = ["style", "typing", "fix"]
 
@@ -270,25 +279,23 @@ tests = ["tests", "*/cerebrate-file/tests"]
 [tool.coverage.report]
 # Lines to exclude from coverage reporting
 exclude_lines = [
-    'no cov', # Custom marker to skip coverage
-    'if __name__ == .__main__.:', # Script execution guard
-    'if TYPE_CHECKING:', # Type checking imports and code
-    'pass', # Empty pass statements
-    'raise NotImplementedError', # Unimplemented method placeholders
-    'raise ImportError', # Import error handling
-    'except ImportError', # Import error handling
-    'except KeyError', # Common error handling
-    'except AttributeError', # Common error handling
-    'except NotImplementedError', # Common error handling
+  'no cov',                     # Custom marker to skip coverage
+  'if __name__ == .__main__.:', # Script execution guard
+  'if TYPE_CHECKING:',          # Type checking imports and code
+  'pass',                       # Empty pass statements
+  'raise NotImplementedError',  # Unimplemented method placeholders
+  'raise ImportError',          # Import error handling
+  'except ImportError',         # Import error handling
+  'except KeyError',            # Common error handling
+  'except AttributeError',      # Common error handling
+  'except NotImplementedError', # Common error handling
 ]
 
 [tool.coverage.run]
 source_pkgs = ["cerebrate_file", "tests"]
-branch = true # Measure branch coverage (if/else statements)
-parallel = true # Support parallel test execution
-omit = [
-    "src/cerebrate_file/__about__.py",
-]
+branch = true                              # Measure branch coverage (if/else statements)
+parallel = true                            # Support parallel test execution
+omit = ["src/cerebrate_file/__about__.py"]
 
 #------------------------------------------------------------------------------
 # MYPY CONFIGURATION
@@ -318,18 +325,18 @@ disallow_incomplete_defs = false
 # absent on the 3.10 target). mypy runs in an isolated env without these installed.
 [[tool.mypy.overrides]]
 module = [
-    "cerebras.*",
-    "dotenv",
-    "fire",
-    "frontmatter",
-    "loguru",
-    "openai",
-    "qwen_tokenizer",
-    "rich.*",
-    "semantic_text_splitter",
-    "tenacity",
-    "tomllib",
-    "tomli",
+  "cerebras.*",
+  "dotenv",
+  "fire",
+  "frontmatter",
+  "loguru",
+  "openai",
+  "qwen_tokenizer",
+  "rich.*",
+  "semantic_text_splitter",
+  "tenacity",
+  "tomllib",
+  "tomli",
 ]
 ignore_missing_imports = true
 
@@ -347,21 +354,21 @@ filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
 log_cli = true
 log_cli_level = "INFO"
 markers = [
-    "benchmark: marks tests as benchmarks (select with '-m benchmark')",
-    "unit: mark a test as a unit test",
-    "integration: mark a test as an integration test",
-    "permutation: tests for permutation functionality", 
-    "parameter: tests for parameter parsing",
-    "prompt: tests for prompt parsing",
+  "benchmark: marks tests as benchmarks (select with '-m benchmark')",
+  "unit: mark a test as a unit test",
+  "integration: mark a test as an integration test",
+  "permutation: tests for permutation functionality",
+  "parameter: tests for parameter parsing",
+  "prompt: tests for prompt parsing",
 ]
 norecursedirs = [
-    ".*",
-    "build",
-    "dist", 
-    "venv",
-    "__pycache__",
-    "*.egg-info",
-    "_private",
+  ".*",
+  "build",
+  "dist",
+  "venv",
+  "__pycache__",
+  "*.egg-info",
+  "_private",
 ]
 python_classes = ["Test*"]
 python_files = ["test_*.py"]
@@ -375,14 +382,14 @@ histogram = true
 storage = "file"
 save-data = true
 compare = [
-    "min",    # Minimum time
-    "max",    # Maximum time
-    "mean",   # Mean time
-    "stddev", # Standard deviation
-    "median", # Median time
-    "iqr",    # Inter-quartile range
-    "ops",    # Operations per second
-    "rounds", # Number of rounds
+  "min",    # Minimum time
+  "max",    # Maximum time
+  "mean",   # Mean time
+  "stddev", # Standard deviation
+  "median", # Median time
+  "iqr",    # Inter-quartile range
+  "ops",    # Operations per second
+  "rounds", # Number of rounds
 ]
 
 #------------------------------------------------------------------------------
@@ -401,36 +408,38 @@ extend-exclude = [".git", ".venv", "venv", "dist", "build"]
 [tool.ruff.lint]
 # Rule sets to enable - sensible defaults for most projects
 select = [
-    'E', # pycodestyle errors
-    'W', # pycodestyle warnings
-    'F', # pyflakes
-    'I', # isort
-    'N', # pep8-naming
-    'UP', # pyupgrade
-    'B', # flake8-bugbear
-    'C4', # flake8-comprehensions
-    'SIM', # flake8-simplify
-    'RUF', # Ruff-specific rules
-    'PT', # flake8-pytest-style
-    'PTH', # flake8-use-pathlib
-    'ARG', # flake8-unused-arguments
-    'PLE', # pylint errors
-    'PLW', # pylint warnings
+  'E',   # pycodestyle errors
+  'W',   # pycodestyle warnings
+  'F',   # pyflakes
+  'I',   # isort
+  'N',   # pep8-naming
+  'UP',  # pyupgrade
+  'B',   # flake8-bugbear
+  'C4',  # flake8-comprehensions
+  'SIM', # flake8-simplify
+  'RUF', # Ruff-specific rules
+  'PT',  # flake8-pytest-style
+  'PTH', # flake8-use-pathlib
+  'ARG', # flake8-unused-arguments
+  'PLE', # pylint errors
+  'PLW', # pylint warnings
 ]
 # Rules to ignore (with reasons)
 ignore = [
-    'E501', # Line too long - handled by formatter
-    'PLW0603', # Using the global statement - sometimes necessary
-    'SIM102', # Nested if statements - sometimes more readable
+  'E501',    # Line too long - handled by formatter
+  'PLW0603', # Using the global statement - sometimes necessary
+  'SIM102',  # Nested if statements - sometimes more readable
 ]
 # Rules that should not be automatically fixed
 unfixable = [
-    'F401', # Don't automatically remove unused imports - may be needed later
+  'F401', # Don't automatically remove unused imports - may be needed later
 ]
 
 # isort configuration within Ruff
 [tool.ruff.lint.isort]
-known-first-party = ['cerebrate_file'] # Treat as first-party imports for sorting
+known-first-party = [
+  'cerebrate_file',
+] # Treat as first-party imports for sorting
 
 # flake8-tidy-imports configuration within Ruff
 [tool.ruff.lint.flake8-tidy-imports]
@@ -440,9 +449,9 @@ ban-relative-imports = 'all' # Ban all relative imports for consistency
 [tool.ruff.lint.per-file-ignores]
 # Tests can use magic values, assertions, and relative imports
 'tests/**/*' = [
-    'PLR2004', # Allow magic values in tests for readability
-    'S101', # Allow assertions in tests
-    'TID252', # Allow relative imports in tests for convenience
-    'ARG001', # Mock/callback stand-ins must match a signature but ignore some args
-    'ARG002', # Same, for unused method arguments in fakes/fixtures
+  'PLR2004', # Allow magic values in tests for readability
+  'S101',    # Allow assertions in tests
+  'TID252',  # Allow relative imports in tests for convenience
+  'ARG001',  # Mock/callback stand-ins must match a signature but ignore some args
+  'ARG002',  # Same, for unused method arguments in fakes/fixtures
 ]

@@ -5,18 +5,20 @@ nav_order: 9
 ---
 
 # Development
+
 {: .no_toc }
 
 Contributing to Cerebrate File development
 {: .fs-6 .fw-300 }
 
 ## Table of contents
+
 {: .no_toc .text-delta }
 
 1. TOC
-{:toc}
+   {:toc}
 
----
+______________________________________________________________________
 
 ## Getting Started
 
@@ -30,24 +32,28 @@ Contributing to Cerebrate File development
 ### Setting Up Development Environment
 
 1. **Clone the repository:**
+
    ```bash
    git clone https://github.com/twardoch/cerebrate-file.git
    cd cerebrate-file
    ```
 
-2. **Create virtual environment:**
+1. **Create virtual environment:**
+
    ```bash
    uv venv --python 3.12
    source .venv/bin/activate  # On Windows: .venv\Scripts\activate
    ```
 
-3. **Install dependencies:**
+1. **Install dependencies:**
+
    ```bash
    uv pip install -e .
    uv add --dev pytest pytest-cov pytest-mock rich loguru
    ```
 
-4. **Set up pre-commit hooks (optional but recommended):**
+1. **Set up pre-commit hooks (optional but recommended):**
+
    ```bash
    uv add --dev pre-commit
    pre-commit install
@@ -168,6 +174,7 @@ git commit -m "feat: add your feature description"
 ```
 
 Use conventional commits:
+
 - `feat:` New feature
 - `fix:` Bug fix
 - `docs:` Documentation
@@ -494,6 +501,7 @@ def generate_chunks(data, chunk_size=1000):
 ### 1. Update Version
 
 Edit `pyproject.toml`:
+
 ```toml
 [project]
 version = "1.1.0"
@@ -502,6 +510,7 @@ version = "1.1.0"
 ### 2. Update Changelog
 
 Add to `CHANGELOG.md`:
+
 ```markdown
 ## [1.1.0] - 2024-01-15
 
@@ -559,11 +568,11 @@ uv publish
 ### Pull Request Process
 
 1. **Fork** the repository
-2. **Create** feature branch
-3. **Write** tests for new code
-4. **Ensure** all tests pass
-5. **Update** documentation
-6. **Submit** pull request
+1. **Create** feature branch
+1. **Write** tests for new code
+1. **Ensure** all tests pass
+1. **Update** documentation
+1. **Submit** pull request
 
 ### Pull Request Template
 
@@ -633,17 +642,20 @@ python -m cerebrate_file.cli --verbose
 ## Resources
 
 ### Documentation
+
 - [Python Packaging Guide](https://packaging.python.org)
 - [pytest Documentation](https://docs.pytest.org)
 - [Type Hints PEP 484](https://www.python.org/dev/peps/pep-0484/)
 
 ### Tools
+
 - [uv](https://github.com/astral-sh/uv) - Fast Python package manager
 - [ruff](https://github.com/charliermarsh/ruff) - Fast Python linter
 - [mypy](http://mypy-lang.org/) - Static type checker
 - [pre-commit](https://pre-commit.com/) - Git hook framework
 
 ### Community
+
 - [GitHub Discussions](https://github.com/twardoch/cerebrate-file/discussions)
 - [Issue Tracker](https://github.com/twardoch/cerebrate-file/issues)
 - [Pull Requests](https://github.com/twardoch/cerebrate-file/pulls)

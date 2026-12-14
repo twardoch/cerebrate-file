@@ -1,15 +1,12 @@
 # Jekyll configuration for cerebrate-file documentation
 # this_file: docs/_config.yml
-
 # Theme
 remote_theme: just-the-docs/just-the-docs
-
 # Site settings
 title: Cerebrate File Documentation
 description: Process large documents with Cerebras AI by intelligent chunking and context preservation
 baseurl: "/cerebrate-file"
 url: "https://twardoch.github.io"
-
 # Just the Docs theme configuration
 color_scheme: light
 search_enabled: true
@@ -21,21 +18,17 @@ search:
   tokenizer_separator: /[\s\-/]+/
   rel_url: true
   button: false
-
 # Enable copy button on code blocks
 enable_copy_code_button: true
-
 # Footer
 footer_content: "Copyright &copy; 2024-2025 Adam Twardoch. Distributed under the Apache 2.0 license."
 last_edit_timestamp: true
 last_edit_time_format: "%b %e %Y at %I:%M %p"
-
 # Navigation
 nav_enabled: true
 nav_sort: case_sensitive
 back_to_top: true
 back_to_top_text: "Back to top"
-
 # External links
 aux_links:
   "GitHub Repository":
@@ -44,7 +37,6 @@ aux_links:
     - "https://pypi.org/project/cerebrate-file/"
   "Cerebras AI":
     - "https://cerebras.ai"
-
 # Collections for organizing documentation
 collections:
   examples:
@@ -53,7 +45,6 @@ collections:
   tutorials:
     permalink: "/:collection/:path/"
     output: true
-
 # Front matter defaults
 defaults:
   - scope:
@@ -74,11 +65,9 @@ defaults:
     values:
       layout: "default"
       nav_enabled: false
-
 # Plugins
 plugins:
   - jekyll-seo-tag
-
 # Exclude files from Jekyll build
 exclude:
   - Gemfile
@@ -89,7 +78,6 @@ exclude:
   - "*.gem"
   - .idea/
   - .vscode/
-
 # Markdown settings
 markdown: kramdown
 kramdown:
@@ -97,7 +85,6 @@ kramdown:
   syntax_highlighter_opts:
     block:
       line_numbers: false
-
 # Google Analytics (optional - replace with your tracking ID)
 # ga_tracking: UA-XXXXXXXXX-X
 
